@@ -1,0 +1,16 @@
+{
+  "query": "query {\n  totalSolde {\n    count\n    sum\n    average\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "totalSolde": {
+        "count": 4,
+        "sum": 9500,
+        "average": 2375
+      }
+    }
+  }
+}

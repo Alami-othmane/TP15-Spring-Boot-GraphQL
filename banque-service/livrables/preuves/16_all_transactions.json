@@ -1,0 +1,33 @@
+{
+  "query": "query {\n  allTransactions {\n    id\n    montant\n    date\n    type\n    compte { id solde }\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "allTransactions": [
+        {
+          "id": "1",
+          "montant": 500,
+          "date": "2024-11-18",
+          "type": "DEPOT",
+          "compte": {
+            "id": "1",
+            "solde": 2300
+          }
+        },
+        {
+          "id": "2",
+          "montant": 200,
+          "date": "2026-12-03",
+          "type": "RETRAIT",
+          "compte": {
+            "id": "1",
+            "solde": 2300
+          }
+        }
+      ]
+    }
+  }
+}

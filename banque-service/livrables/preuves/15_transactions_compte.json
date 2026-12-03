@@ -1,0 +1,25 @@
+{
+  "query": "query {\n  compteTransactions(id: 1) {\n    id\n    montant\n    date\n    type\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "compteTransactions": [
+        {
+          "id": "1",
+          "montant": 500,
+          "date": "2024-11-18",
+          "type": "DEPOT"
+        },
+        {
+          "id": "2",
+          "montant": 200,
+          "date": "2026-12-03",
+          "type": "RETRAIT"
+        }
+      ]
+    }
+  }
+}

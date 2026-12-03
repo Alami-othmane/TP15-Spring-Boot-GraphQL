@@ -1,0 +1,16 @@
+{
+  "query": "mutation {\n  saveCompte(compte: {\n    solde: 1500.0,\n    dateCreation: \"2024/11/18\",\n    type: COURANT\n  }) {\n    id\n    solde\n    type\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "saveCompte": {
+        "id": "4",
+        "solde": 1500,
+        "type": "COURANT"
+      }
+    }
+  }
+}

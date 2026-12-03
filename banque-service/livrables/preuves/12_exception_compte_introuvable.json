@@ -1,0 +1,29 @@
+{
+  "query": "query {\n  compteById(id: 99999) {\n    id\n    solde\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "errors": [
+      {
+        "message": "Compte 99999 not found",
+        "locations": [
+          {
+            "line": 2,
+            "column": 3
+          }
+        ],
+        "path": [
+          "compteById"
+        ],
+        "extensions": {
+          "classification": "NOT_FOUND"
+        }
+      }
+    ],
+    "data": {
+      "compteById": null
+    }
+  }
+}

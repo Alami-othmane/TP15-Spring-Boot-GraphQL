@@ -1,0 +1,29 @@
+{
+  "query": "query {\n  allComptes {\n    id\n    solde\n    dateCreation\n    type\n  }\n}",
+  "variables": {},
+  "status": 200,
+  "response": {
+    "data": {
+      "allComptes": [
+        {
+          "id": "1",
+          "solde": 2000,
+          "dateCreation": "2024-11-01",
+          "type": "COURANT"
+        },
+        {
+          "id": "2",
+          "solde": 5000,
+          "dateCreation": "2024-11-02",
+          "type": "EPARGNE"
+        },
+        {
+          "id": "3",
+          "solde": 1000,
+          "dateCreation": "2024-11-03",
+          "type": "COURANT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "query": "query {\n  compteById(id: 1) {\n    id\n    solde\n    dateCreation\n    type\n  }\n}",
+  "variables": {},
+  "status": 200,
+  "response": {
+    "data": {
+      "compteById": {
+        "id": "1",
+        "solde": 2000,
+        "dateCreation": "2024-11-01",
+        "type": "COURANT"
+      }
+    }
+  }
+}

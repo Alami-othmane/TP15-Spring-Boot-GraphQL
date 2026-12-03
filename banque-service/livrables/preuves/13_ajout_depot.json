@@ -1,0 +1,20 @@
+{
+  "query": "mutation {\n  addTransaction(transaction: {\n    compteId: 1,\n    montant: 500.0,\n    date: \"2024/11/18\",\n    type: DEPOT\n  }) {\n    id\n    montant\n    type\n    compte { id solde }\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "addTransaction": {
+        "id": "1",
+        "montant": 500,
+        "type": "DEPOT",
+        "compte": {
+          "id": "1",
+          "solde": 2500
+        }
+      }
+    }
+  }
+}

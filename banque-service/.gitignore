@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+*.log
+livrables/preuves/application.pid
+livrables/preuves/pdf-review/

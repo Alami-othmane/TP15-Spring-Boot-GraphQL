@@ -1,0 +1,15 @@
+{
+  "query": "query($id: ID) {\n  compteById(id: $id) {\n    id\n    type\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "compteById": {
+        "id": "1",
+        "type": "COURANT"
+      }
+    }
+  }
+}

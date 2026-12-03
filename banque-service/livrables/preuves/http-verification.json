@@ -1,0 +1,643 @@
+{
+  "date": "2026-12-03",
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "name": "État avant opérations refusées",
+      "passed": true,
+      "query": "{allComptes{id solde dateCreation type} allTransactions{id montant date type compte{id}} totalSolde{count sum average} transactionStats{count sumDepots sumRetraits}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "allComptes": [
+            {
+              "id": "1",
+              "solde": 2300,
+              "dateCreation": "2024-11-01",
+              "type": "COURANT"
+            },
+            {
+              "id": "2",
+              "solde": 5000,
+              "dateCreation": "2024-11-02",
+              "type": "EPARGNE"
+            },
+            {
+              "id": "3",
+              "solde": 1000,
+              "dateCreation": "2024-11-03",
+              "type": "COURANT"
+            },
+            {
+              "id": "4",
+              "solde": 1500,
+              "dateCreation": "2024-11-18",
+              "type": "COURANT"
+            }
+          ],
+          "allTransactions": [
+            {
+              "id": "1",
+              "montant": 500,
+              "date": "2024-11-18",
+              "type": "DEPOT",
+              "compte": {
+                "id": "1"
+              }
+            },
+            {
+              "id": "2",
+              "montant": 200,
+              "date": "2026-12-03",
+              "type": "RETRAIT",
+              "compte": {
+                "id": "1"
+              }
+            }
+          ],
+          "totalSolde": {
+            "count": 4,
+            "sum": 9800,
+            "average": 2450
+          },
+          "transactionStats": {
+            "count": 2,
+            "sumDepots": 500,
+            "sumRetraits": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Retrait supérieur au solde",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:999999,type:RETRAIT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Solde insuffisant pour effectuer ce retrait.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Compte inexistant",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:99999,montant:1,type:DEPOT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Compte 99999 not found",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "NOT_FOUND"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Montant négatif",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:-1,type:DEPOT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Montant de transaction invalide : le montant doit être strictement positif.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Montant nul",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:0,type:RETRAIT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Montant de transaction invalide : le montant doit être strictement positif.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Date invalide",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:1,type:DEPOT,date:\"2024-02-30\"}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Date invalide : formats attendus yyyy-MM-dd ou yyyy/MM/dd.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Solde initial invalide",
+      "passed": true,
+      "query": "mutation{saveCompte(compte:{solde:-1,type:COURANT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Solde initial invalide : fournir un nombre positif ou nul.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "saveCompte"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "saveCompte": null
+        }
+      }
+    },
+    {
+      "name": "Argument compte absent",
+      "passed": true,
+      "query": "mutation{saveCompte{id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "L'argument compte est obligatoire.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "saveCompte"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "saveCompte": null
+        }
+      }
+    },
+    {
+      "name": "Deux arguments de transaction",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:1,type:DEPOT},transactionRequest:{compteId:1,montant:1,type:DEPOT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Fournir exactement un argument : transaction ou transactionRequest.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Aucun argument de transaction",
+      "passed": true,
+      "query": "mutation{addTransaction{id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Fournir exactement un argument : transaction ou transactionRequest.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "addTransaction"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "addTransaction": null
+        }
+      }
+    },
+    {
+      "name": "Protection historique",
+      "passed": true,
+      "query": "mutation{deleteCompte(id:1)}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Suppression refusée : ce compte possède un historique de transactions.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 10
+              }
+            ],
+            "path": [
+              "deleteCompte"
+            ],
+            "extensions": {
+              "classification": "BAD_REQUEST"
+            }
+          }
+        ],
+        "data": {
+          "deleteCompte": null
+        }
+      }
+    },
+    {
+      "name": "Type de transaction invalide",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,montant:1,type:VIREMENT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Validation error (WrongType@[addTransaction]) : argument 'transaction.type' with value 'EnumValue{name='VIREMENT'}' is not a valid 'TypeTransaction' - Literal value not in allowable values for enum 'TypeTransaction' - 'EnumValue{name='VIREMENT'}'",
+            "locations": [
+              {
+                "line": 1,
+                "column": 25
+              }
+            ],
+            "extensions": {
+              "classification": "ValidationError"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Montant obligatoire absent",
+      "passed": true,
+      "query": "mutation{addTransaction(transaction:{compteId:1,type:DEPOT}){id}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "errors": [
+          {
+            "message": "Validation error (WrongType@[addTransaction]) : argument 'transaction' with value 'ObjectValue{objectFields=[ObjectField{name='compteId', value=IntValue{value=1}}, ObjectField{name='type', value=EnumValue{name='DEPOT'}}]}' is missing required fields '[montant]'",
+            "locations": [
+              {
+                "line": 1,
+                "column": 25
+              }
+            ],
+            "extensions": {
+              "classification": "ValidationError"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Atomicité des refus : état intégral inchangé",
+      "passed": true,
+      "query": "{allComptes{id solde dateCreation type} allTransactions{id montant date type compte{id}} totalSolde{count sum average} transactionStats{count sumDepots sumRetraits}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "allComptes": [
+            {
+              "id": "1",
+              "solde": 2300,
+              "dateCreation": "2024-11-01",
+              "type": "COURANT"
+            },
+            {
+              "id": "2",
+              "solde": 5000,
+              "dateCreation": "2024-11-02",
+              "type": "EPARGNE"
+            },
+            {
+              "id": "3",
+              "solde": 1000,
+              "dateCreation": "2024-11-03",
+              "type": "COURANT"
+            },
+            {
+              "id": "4",
+              "solde": 1500,
+              "dateCreation": "2024-11-18",
+              "type": "COURANT"
+            }
+          ],
+          "allTransactions": [
+            {
+              "id": "1",
+              "montant": 500,
+              "date": "2024-11-18",
+              "type": "DEPOT",
+              "compte": {
+                "id": "1"
+              }
+            },
+            {
+              "id": "2",
+              "montant": 200,
+              "date": "2026-12-03",
+              "type": "RETRAIT",
+              "compte": {
+                "id": "1"
+              }
+            }
+          ],
+          "totalSolde": {
+            "count": 4,
+            "sum": 9800,
+            "average": 2450
+          },
+          "transactionStats": {
+            "count": 2,
+            "sumDepots": 500,
+            "sumRetraits": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Filtre de comptes COURANT",
+      "passed": true,
+      "query": "{findCompteByType(type:COURANT){id type}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "findCompteByType": [
+            {
+              "id": "1",
+              "type": "COURANT"
+            },
+            {
+              "id": "3",
+              "type": "COURANT"
+            },
+            {
+              "id": "4",
+              "type": "COURANT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Création sans date (contrat React)",
+      "passed": true,
+      "query": "mutation{saveCompte(compte:{solde:100,type:EPARGNE}){id dateCreation solde}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "saveCompte": {
+            "id": "5",
+            "dateCreation": "2026-12-03",
+            "solde": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "Suppression compte sans transaction",
+      "passed": true,
+      "query": "mutation{deleteCompte(id:5)}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "deleteCompte": true
+        }
+      }
+    },
+    {
+      "name": "Argument transactionRequest React et date omise",
+      "passed": true,
+      "query": "mutation{addTransaction(transactionRequest:{compteId:1,montant:50,type:DEPOT}){id date montant compte{id solde}}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "addTransaction": {
+            "id": "3",
+            "date": "2026-12-03",
+            "montant": 50,
+            "compte": {
+              "id": "1",
+              "solde": 2350
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Cohérence finale des soldes et statistiques",
+      "passed": true,
+      "query": "{allComptes{id solde dateCreation type} allTransactions{id montant date type compte{id}} totalSolde{count sum average} transactionStats{count sumDepots sumRetraits}}",
+      "variables": {},
+      "status": 200,
+      "body": {
+        "data": {
+          "allComptes": [
+            {
+              "id": "1",
+              "solde": 2350,
+              "dateCreation": "2024-11-01",
+              "type": "COURANT"
+            },
+            {
+              "id": "2",
+              "solde": 5000,
+              "dateCreation": "2024-11-02",
+              "type": "EPARGNE"
+            },
+            {
+              "id": "3",
+              "solde": 1000,
+              "dateCreation": "2024-11-03",
+              "type": "COURANT"
+            },
+            {
+              "id": "4",
+              "solde": 1500,
+              "dateCreation": "2024-11-18",
+              "type": "COURANT"
+            }
+          ],
+          "allTransactions": [
+            {
+              "id": "1",
+              "montant": 500,
+              "date": "2024-11-18",
+              "type": "DEPOT",
+              "compte": {
+                "id": "1"
+              }
+            },
+            {
+              "id": "2",
+              "montant": 200,
+              "date": "2026-12-03",
+              "type": "RETRAIT",
+              "compte": {
+                "id": "1"
+              }
+            },
+            {
+              "id": "3",
+              "montant": 50,
+              "date": "2026-12-03",
+              "type": "DEPOT",
+              "compte": {
+                "id": "1"
+              }
+            }
+          ],
+          "totalSolde": {
+            "count": 4,
+            "sum": 9850,
+            "average": 2462.5
+          },
+          "transactionStats": {
+            "count": 3,
+            "sumDepots": 550,
+            "sumRetraits": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Prévol CORS depuis localhost:3000",
+      "passed": true,
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "POST,OPTIONS",
+        "access-control-allow-origin": "http://localhost:3000",
+        "access-control-max-age": "1800",
+        "allow": "GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH",
+        "connection": "keep-alive",
+        "content-length": "0",
+        "date": "Thu, 03 Dec 2026 11:35:05 GMT",
+        "keep-alive": "timeout=60",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      }
+    }
+  ]
+}

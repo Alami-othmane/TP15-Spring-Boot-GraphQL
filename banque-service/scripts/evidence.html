@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Fichiers et journaux réels du TP</title>
+<style>body{margin:0;background:#f0f3f8;color:#172b4d;font:18px system-ui}header{padding:22px 32px;background:#122844;color:white}h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#bdd2ef;font-size:15px}main{margin:24px 32px}h2{font-size:20px}pre{background:white;border:1px solid #c7d3e3;border-radius:8px;padding:22px;font:16px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#536b89}</style>
+<header><h1>Banque-service · Preuves d'exécution</h1><p>EMSI Marrakech · Alami-Merrouni Othmane · Lecture des fichiers réels du projet</p></header>
+<main><h2 id="title"></h2><small id="origin"></small><pre id="content">Chargement…</pre></main>
+<script>
+(async()=>{const p=new URLSearchParams(location.search), mode=p.get('mode'), file=p.get('file');
+document.querySelector('#title').textContent=p.get('title')||file||'Arborescence du projet';
+document.querySelector('#origin').textContent='Source locale : '+(file||'/tree.json');
+let data=await (await fetch(file?'/'+file:'/tree.json')).text();
+if(!file)data=JSON.parse(data).join('\n');
+if(mode==='tail')data=data.split('\n').slice(-Number(p.get('lines')||30)).join('\n');
+document.querySelector('#content').textContent=data;
+})();
+</script></html>

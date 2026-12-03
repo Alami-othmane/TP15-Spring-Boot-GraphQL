@@ -1,0 +1,5 @@
+
+# Fichiers locaux
+.tools/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,384 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 91,
+      "sha256": "00681ce27ae0d3b7eadb51d283360f0125728329c44b14493dd08d617f97ff53"
+    },
+    {
+      "path": "livrables/preuves/05_connexion_h2.txt",
+      "bytes": 376,
+      "sha256": "6dacd7dade697afcafd02afa107a41db54e7439d4609d5b4723823d81c4261ef"
+    },
+    {
+      "path": "livrables/preuves/07_all_comptes.json",
+      "bytes": 606,
+      "sha256": "0d490173b0bf9cda52257e1ec2ce7e5b5da22b38c72e4d485bc10c88fc2114a6"
+    },
+    {
+      "path": "livrables/preuves/08_compte_by_id.json",
+      "bytes": 315,
+      "sha256": "16583cdd203efadf2cc7d69588b9203e66afb5ac122433fa532bb9e91d4a1aad"
+    },
+    {
+      "path": "livrables/preuves/09_requete_avec_variables.json",
+      "bytes": 265,
+      "sha256": "45e0e0bc684cb0ca91465ec4b193de50d404c1ace958c8c02c0681653ce5cd84"
+    },
+    {
+      "path": "livrables/preuves/10_save_compte.json",
+      "bytes": 375,
+      "sha256": "3f9b008819f5a9f8ffad88f540e1f231316e3d81c22d8bb9e6a9496b4007d77e"
+    },
+    {
+      "path": "livrables/preuves/11_total_solde.json",
+      "bytes": 283,
+      "sha256": "a15567a7b5ec16431eb4ba36a3ce8725e8954a2bb3513880157f432b7e68cf8d"
+    },
+    {
+      "path": "livrables/preuves/12_exception_compte_introuvable.json",
+      "bytes": 538,
+      "sha256": "91bdf7772a1859f326030a2576960c791f680f4bbee962aa58995b8211d0e696"
+    },
+    {
+      "path": "livrables/preuves/13_ajout_depot.json",
+      "bytes": 503,
+      "sha256": "91df11c22c1ce7d8a0577701cc980dac346fda204bc883f671bbb0f1747bc6b0"
+    },
+    {
+      "path": "livrables/preuves/14_ajout_retrait.json",
+      "bytes": 480,
+      "sha256": "f4d8fed7aebb762c8203c145e8cc1bf34d30a23008903ea3066c7822f0051bde"
+    },
+    {
+      "path": "livrables/preuves/15_transactions_compte.json",
+      "bytes": 511,
+      "sha256": "105aceccd25ce93bf7e21b489928be575dd501570331b15cca0fe583611541f3"
+    },
+    {
+      "path": "livrables/preuves/16_all_transactions.json",
+      "bytes": 699,
+      "sha256": "c7bfdc76c3daf190e8848c628b9c5123da7dfd89d34611fcaf55b3a3789c23ad"
+    },
+    {
+      "path": "livrables/preuves/17_transaction_stats.json",
+      "bytes": 313,
+      "sha256": "0b4dc3ea10cace03d55153ce62715822aa5cc0a65b024bb698508f39b061fb9a"
+    },
+    {
+      "path": "livrables/preuves/18_erreur_solde_insuffisant.json",
+      "bytes": 675,
+      "sha256": "0a24ff68d734aec21fb5f40719a778856e9ad631bcee4c5e8f2e705f81cd06c9"
+    },
+    {
+      "path": "livrables/preuves/19_table_comptes_h2.txt",
+      "bytes": 442,
+      "sha256": "6ab6ac224e105d98c86d64d60776a5cd1c839025c5be6abe9a7f9f3fea608d67"
+    },
+    {
+      "path": "livrables/preuves/20_table_transactions_h2.txt",
+      "bytes": 718,
+      "sha256": "591609eee6db73130b8c45105444cd37dd2bda019bd33e196eb3d3d993226b5d"
+    },
+    {
+      "path": "livrables/preuves/application-error.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "livrables/preuves/application-startup.log",
+      "bytes": 1335,
+      "sha256": "ab200c04757a9e264eac7e7e91a500dd3ba5ae01863ab07f0b94470911260baa"
+    },
+    {
+      "path": "livrables/preuves/application.log",
+      "bytes": 131818,
+      "sha256": "903f10ca9d15f46cb2d4e2e6456b64179dcdb3d06058c9897c2b17acb92f680f"
+    },
+    {
+      "path": "livrables/preuves/http-verification.json",
+      "bytes": 16745,
+      "sha256": "de498891aa366ceb315b8abd9a306d63a9bfea304d76087a91816bf5de54b775"
+    },
+    {
+      "path": "livrables/preuves/java-version.txt",
+      "bytes": 547,
+      "sha256": "059df3ce03c8bdf2a972f523ee16830e59489792cb6997e04567baa70382c795"
+    },
+    {
+      "path": "livrables/preuves/junit-results.txt",
+      "bytes": 363,
+      "sha256": "5b27af4b629fac72afdae9a92c13bc39d1604197309b70b5e3490d9081216d83"
+    },
+    {
+      "path": "livrables/preuves/maven-version.txt",
+      "bytes": 357,
+      "sha256": "7d74f7a3205197620595a1295f049e487c189d53f0fa187536d6315f8948888f"
+    },
+    {
+      "path": "livrables/preuves/mvn-clean-package.log",
+      "bytes": 143027,
+      "sha256": "d42cf8afca611dba0340cd1de62bf9e6f61aa94b856fbe73f816867d778d2720"
+    },
+    {
+      "path": "livrables/preuves/mvn-clean-test.log",
+      "bytes": 142413,
+      "sha256": "7e636f969cb466b633b16baa38a9be8b5dcd52f6d151bccb4ae60802a2b0f124"
+    },
+    {
+      "path": "livrables/screenshots/01_creation_projet.png",
+      "bytes": 272951,
+      "sha256": "95459425b9b76a3e668076e6ccb88b7f6af6281cee8bff659a6ba97ba564ef82"
+    },
+    {
+      "path": "livrables/screenshots/02_structure_projet.png",
+      "bytes": 242804,
+      "sha256": "168abe6e2fa8595dd93d1d06dab26a15d3aa5e7e2b3d9e4fbe25fef5148a4034"
+    },
+    {
+      "path": "livrables/screenshots/03_configuration_application.png",
+      "bytes": 98854,
+      "sha256": "a17f29d342fbc2b3cc8957d4ff6ca20a5f4e55f0a2e85ab771f8ef4ed749e80a"
+    },
+    {
+      "path": "livrables/screenshots/04_demarrage_spring_boot.png",
+      "bytes": 187803,
+      "sha256": "e9c582dcb6a1c8c8da22cece7d2344cc1f20bca5ba38976b8ac2bec5516027c9"
+    },
+    {
+      "path": "livrables/screenshots/05_connexion_h2.png",
+      "bytes": 90540,
+      "sha256": "7e774f933f8c2f0e0f6a0f0c0743121ae43cff606b6b4f8f701b5c0e6c5237fe"
+    },
+    {
+      "path": "livrables/screenshots/06_interface_graphiql.png",
+      "bytes": 144139,
+      "sha256": "6f7321cc85ca6037122ddda896f64d98e20ffca2875ea68fc8fc484fb09eb489"
+    },
+    {
+      "path": "livrables/screenshots/07_all_comptes.png",
+      "bytes": 111043,
+      "sha256": "d4a56438bca8f7c67062282a6d0448054c3c683c9849488d04c629b0edf6c59c"
+    },
+    {
+      "path": "livrables/screenshots/08_compte_by_id.png",
+      "bytes": 77923,
+      "sha256": "6c8105d154f39350ac3123decb914479b427b0a6b394c3c72ee9afe72dead043"
+    },
+    {
+      "path": "livrables/screenshots/09_requete_avec_variables.png",
+      "bytes": 67955,
+      "sha256": "faf566215e6515382c5d24e081090cfc0de754671fbd21e44b191944e9c888a3"
+    },
+    {
+      "path": "livrables/screenshots/10_save_compte.png",
+      "bytes": 88012,
+      "sha256": "fdcdd2e8c10d8055563489f60921856f5e09ea26ad467dbc23d87d3bcc1ecd71"
+    },
+    {
+      "path": "livrables/screenshots/11_total_solde.png",
+      "bytes": 69143,
+      "sha256": "c9c9b46a98c8da957663c0feda6b7422078ec8f9986a7a6e92d6308be84b0a3e"
+    },
+    {
+      "path": "livrables/screenshots/12_exception_compte_introuvable.png",
+      "bytes": 95595,
+      "sha256": "31d2fa377c986ae02f131147a88506aad50ecb87174bc3f467256ad613398ab9"
+    },
+    {
+      "path": "livrables/screenshots/13_ajout_depot.png",
+      "bytes": 100160,
+      "sha256": "39446629fae66026ec799ef59be0184c3d21de3d33eb14a13d888013f0bd4620"
+    },
+    {
+      "path": "livrables/screenshots/14_ajout_retrait.png",
+      "bytes": 96281,
+      "sha256": "2dd177ca17f6ea7e7845db81586d5f853cf5835285c4332448199343ca24162a"
+    },
+    {
+      "path": "livrables/screenshots/15_transactions_compte.png",
+      "bytes": 94619,
+      "sha256": "6c9ae244d71418ecbfc7bf3dfaf15c95a4223673fc2531cca3c5fa4a8da66ff2"
+    },
+    {
+      "path": "livrables/screenshots/16_all_transactions.png",
+      "bytes": 113417,
+      "sha256": "374f17db613cdf990e6c9a81a5aa7d7822c368c42c5d9395821883569fc00bb4"
+    },
+    {
+      "path": "livrables/screenshots/17_transaction_stats.png",
+      "bytes": 74354,
+      "sha256": "80f9cb8fed3681e60d330a443ed9d6dbdbfc514f9b11dd63f8800fe1e58ffb91"
+    },
+    {
+      "path": "livrables/screenshots/18_erreur_solde_insuffisant.png",
+      "bytes": 114208,
+      "sha256": "46aaf962047f5aca4b60941e361cea5d0fe8531c754684c4c10a3998e79a5070"
+    },
+    {
+      "path": "livrables/screenshots/19_table_comptes_h2.png",
+      "bytes": 98509,
+      "sha256": "0f6a7166f62108ef9b4d3ba0961ce1259891c69df4d8f8a326f9171680c0187b"
+    },
+    {
+      "path": "livrables/screenshots/20_table_transactions_h2.png",
+      "bytes": 119579,
+      "sha256": "63346d0a32a18adcd5cc4afa1a7d05d104a6ba451c5c3ea97c14ad343d2dea86"
+    },
+    {
+      "path": "livrables/screenshots/21_tests_automatises.png",
+      "bytes": 167577,
+      "sha256": "f648e99c809b24c62f33da57e23139da6111db6e6d2140af4ad0f369c0c5b90d"
+    },
+    {
+      "path": "livrables/screenshots/22_build_success.png",
+      "bytes": 179941,
+      "sha256": "6fd7e6655d3ed1333900f4889c5c76ac238ca5d4ce50fa2d09966a62248a371a"
+    },
+    {
+      "path": "livrables/TP_Spring_Boot_GraphQL_Alami_Merrouni_Othmane.pdf",
+      "bytes": 2880585,
+      "sha256": "3facd308f99752711a309e52c07edb2cff5555a9fb284bdeeac7df56a73fe7fa"
+    },
+    {
+      "path": "pom.xml",
+      "bytes": 2053,
+      "sha256": "2c788fea9b4cd1d9547ff7f1c0ce7260cb4a338fd5bef1073706b89cbc6939a7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6921,
+      "sha256": "57628a1116fd5fc2c24f8647c705c3fb2faf26b661e7ae6d7b896b7c8a48ceaa"
+    },
+    {
+      "path": "scripts/capture.mjs",
+      "bytes": 7772,
+      "sha256": "e8142ec3d2fdd06ce0b17b8c2a122fc72c7f132177d48c7dcb64ebe3e93b5566"
+    },
+    {
+      "path": "scripts/evidence.html",
+      "bytes": 1342,
+      "sha256": "6e9a1ddf875890090e1dc4ef64e61ccf7c2752ea9ce269adf94a162dd4b31b6a"
+    },
+    {
+      "path": "scripts/evidence_server.py",
+      "bytes": 1042,
+      "sha256": "7acb634c961f8495119163749530a491a05c36394e1f7919959bdbedece4a10c"
+    },
+    {
+      "path": "scripts/package_delivery.py",
+      "bytes": 1837,
+      "sha256": "60150d3b4b75e9c586465f880574d698cef5925d0ce27507dd3b96172d7dbede"
+    },
+    {
+      "path": "scripts/report.py",
+      "bytes": 32689,
+      "sha256": "34c253d8b8ccb49c9fdb1fbc0337fff285f0e7fabe91b8b5b8768a7880f63fbf"
+    },
+    {
+      "path": "scripts/verify-http.mjs",
+      "bytes": 4871,
+      "sha256": "1177e13e7a8854cfbf17d4830468aac0e61950cb1cf407eef500a9641e52bf8c"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/BanqueServiceApplication.java",
+      "bytes": 1863,
+      "sha256": "e015a1c7170bf2e52270ed6cfd3419859df7b2287818f60506506d49a04ef062"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/controllers/CompteControllerGraphQL.java",
+      "bytes": 2044,
+      "sha256": "b1ae72e5314ec9a5656a60d05dd4a848bafd526cc9b683db269be6e00cb79488"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/dto/CompteRequest.java",
+      "bytes": 173,
+      "sha256": "77b8ca6d533f85496814f9c1e12498523c73f2ed395a8950ba8c862a271515d7"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/dto/SoldeStats.java",
+      "bytes": 106,
+      "sha256": "c2769d66a333252bfc7fc41c6c37de39533980617080d43397a8626f4c364b48"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/dto/TransactionRequest.java",
+      "bytes": 197,
+      "sha256": "1482a67ab55b0b4e6035accf5be9ace2380d6ff0ffad68ad2eaff64299ca68cf"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/dto/TransactionStats.java",
+      "bytes": 122,
+      "sha256": "d14776482922d0067484833642e8e1d8409b4cb718f3a5e7e9b98cba0a3d0f01"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/entities/Compte.java",
+      "bytes": 584,
+      "sha256": "4b2f0b2480768d9101891744852e9ce8304858579679b4d00ef9e397f9b515aa"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/entities/Transaction.java",
+      "bytes": 733,
+      "sha256": "b1a72875a64b99a01b8d30ea3c8ebd6803fd368f83826438d365b4989958ef24"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/enums/TypeCompte.java",
+      "bytes": 85,
+      "sha256": "4245bf42cbe22fc7893ca4222819e0ccabc6f7c8071896e2f4b9ae34bc2508d3"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/enums/TypeTransaction.java",
+      "bytes": 88,
+      "sha256": "2e189b7742b7c0db726294be9443fc165092e6fcc116cbb9d408d92058032742"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/exceptions/BusinessException.java",
+      "bytes": 171,
+      "sha256": "87c83300081dfd699e527dd32243c70c3a0044c80c82e76a66213b7b459b4291"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/exceptions/CompteNotFoundException.java",
+      "bytes": 198,
+      "sha256": "bdcced7a743d646c611e994154b812cf5289d7815ac9355a097fb2d1c666256f"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/exceptions/GraphQLExceptionHandler.java",
+      "bytes": 1293,
+      "sha256": "31de5cb47c4d429aedaf562c21fda5110b094857507a00b03c382c609e9f0b36"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/repositories/CompteRepository.java",
+      "bytes": 682,
+      "sha256": "7df71bb0ee2f8f6894efe89fb3f743877d3f58706732e8cb27e5367d007bf4c5"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/repositories/TransactionRepository.java",
+      "bytes": 632,
+      "sha256": "9329835547604a3009777ba829cb1b0a831ddebad42c29e1f0dfd432573965ce"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/services/BanqueService.java",
+      "bytes": 4543,
+      "sha256": "fca8227dd8a165719bf6612be0c716645000f8527762f6183bde97b9a7afd010"
+    },
+    {
+      "path": "src/main/java/com/example/banqueservice/services/Dates.java",
+      "bytes": 1042,
+      "sha256": "3c017dfee6312de9c8db53be0fc3c99fbe5171387084a241eb89cac755c50e08"
+    },
+    {
+      "path": "src/main/resources/application.properties",
+      "bytes": 365,
+      "sha256": "c0e0584599c456c09b442ff9170e80e0ef50adf96c3db76c13c90fef02deba32"
+    },
+    {
+      "path": "src/main/resources/graphql/schema.graphqls",
+      "bytes": 1079,
+      "sha256": "5b34cda7c5f0aacf11c78f42e472ee1c81cbb1fe057c1767f02425043bea6b60"
+    },
+    {
+      "path": "src/test/java/com/example/banqueservice/BanqueGraphQlIntegrationTest.java",
+      "bytes": 12270,
+      "sha256": "ad91a84d49295734a34a3487f64dc8dbdfa4c9ab18c291795d0f7f813a391b50"
+    }
+  ]
+}

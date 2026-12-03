@@ -1,0 +1,16 @@
+{
+  "query": "query {\n  transactionStats {\n    count\n    sumDepots\n    sumRetraits\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "transactionStats": {
+        "count": 2,
+        "sumDepots": 500,
+        "sumRetraits": 200
+      }
+    }
+  }
+}

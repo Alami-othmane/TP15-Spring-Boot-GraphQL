@@ -1,0 +1,29 @@
+{
+  "query": "mutation {\n  addTransaction(transaction: {\n    compteId: 1,\n    montant: 999999.0,\n    type: RETRAIT\n  }) {\n    id\n    montant\n    compte { id solde }\n  }\n}",
+  "variables": {
+    "id": 1
+  },
+  "status": 200,
+  "response": {
+    "errors": [
+      {
+        "message": "Solde insuffisant pour effectuer ce retrait.",
+        "locations": [
+          {
+            "line": 2,
+            "column": 3
+          }
+        ],
+        "path": [
+          "addTransaction"
+        ],
+        "extensions": {
+          "classification": "BAD_REQUEST"
+        }
+      }
+    ],
+    "data": {
+      "addTransaction": null
+    }
+  }
+}
